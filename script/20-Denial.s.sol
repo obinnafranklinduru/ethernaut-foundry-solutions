@@ -11,8 +11,8 @@ contract DenialScript is Script {
         address instance = vm.envAddress("INSTANCE_ADDRESS");
 
         IDenial target = IDenial(instance);
-        
-        if(address(target).balance == 0) {
+
+        if (address(target).balance == 0) {
             vm.deal(instance, 1 ether);
             console2.log("Funded Denial instance with 1 ETH");
         }
